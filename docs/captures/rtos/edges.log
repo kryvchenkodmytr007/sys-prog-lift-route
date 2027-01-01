@@ -1,0 +1,6 @@
+first ADC, IMU ms 494.80855 490.8729
+minimum SD spacing ms 4258.304275
+smallest gap between release of SPI and next write ms 3995.226775
+60s beginning at first STORE, ns 215462998725
+IMU 3000 expected 3000 deficit 0
+ADC 6000 expected 6000 deficit 0

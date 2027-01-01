@@ -14,7 +14,7 @@ patch('#include "events.h"\n#include <string.h>', '''#include "events.h"
 enum { INSPECT=KEYED+1, LOOKUP, RESULT };
 static Range access_time;
 static unsigned issued,sequence_seen;
-#if STRATEGY==1
+#if (STRATEGY==1 || STRATEGY==4)
 static StaticSemaphore_t storage;
 static SemaphoreHandle_t lock;
 #endif''')
@@ -22,11 +22,11 @@ static SemaphoreHandle_t lock;
 patch('char tx[1720]', 'char tx[1456]')
 patch('8,24,10,6','8,24,40,6')
 patch('slots[48]','slots[78]')
-patch('    actors_init(&boot);','''#if STRATEGY==1
+patch('    actors_init(&boot);','''#if (STRATEGY==1 || STRATEGY==4)
     lock=xSemaphoreCreateMutexStatic(&storage);
 #endif
     actors_init(&boot);''')
-patch('        begin_io(&me->leg);','''#if STRATEGY==1
+patch('        begin_io(&me->leg);','''#if (STRATEGY==1 || STRATEGY==4)
         configASSERT(xSemaphoreTake(lock,100));
 #endif
         begin_io(&me->leg);
@@ -40,7 +40,7 @@ patch('    case EXPORT:', '''    case LOOKUP:
     case EXPORT:''')
 patch('    case PITCH:','''    case INSPECT:
         issued=stamp();
-#if STRATEGY==1
+#if (STRATEGY==1 || STRATEGY==4)
         configASSERT(xSemaphoreTake(lock,1600));
         sequence_seen=entry(1)->seq;
         xSemaphoreGive(lock);
@@ -55,10 +55,14 @@ patch('    case PITCH:','''    case INSPECT:
         DONE;
     case PITCH:''')
 patch('        int rc=io_step();','''        int rc=io_step();
-#if STRATEGY==2
+#if STRATEGY==4
+        // Single synchronous owner of the lock. No return to the kernel
+        // through the AO event queue with a priority-inherited mutex held.
+        while (rc<0) rc=io_step();
+#elif STRATEGY==2
         while (rc<0) { vTaskDelay(1);rc=io_step(); }
 #endif''')
-patch('        unsigned dt=stamp()-me->start;', '''#if STRATEGY==1
+patch('        unsigned dt=stamp()-me->start;', '''#if (STRATEGY==1 || STRATEGY==4)
         xSemaphoreGive(lock);
 #endif
         unsigned dt=stamp()-me->start;''')

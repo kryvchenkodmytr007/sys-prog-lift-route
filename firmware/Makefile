@@ -22,7 +22,7 @@ TARGET = firmware
 # debug build?
 DEBUG = 1
 # optimization
-OPT = -Og
+OPT = -Os
 
 
 #######################################
@@ -59,7 +59,7 @@ Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.c \
 Core/Src/system_stm32c0xx.c  
 
-C_SOURCES += Core/Src/platform.c $(addprefix Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_,adc.c adc_ex.c spi.c spi_ex.c)
+C_SOURCES += $(wildcard Platform/*.c Devices/*.c App/*.c) $(addprefix Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_,adc.c adc_ex.c spi.c spi_ex.c)
 
 # ASM sources
 ASM_SOURCES =  \
@@ -124,9 +124,9 @@ C_INCLUDES =  \
 
 
 # compile gcc flags
-ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
+ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -Wextra -IPlatform -IDevices -IApp -fdata-sections -ffunction-sections
 
-CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
+CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -Wextra -IPlatform -IDevices -IApp -fdata-sections -ffunction-sections
 
 ifeq ($(DEBUG), 1)
 CFLAGS += -g -gdwarf-2
@@ -193,3 +193,4 @@ clean:
 -include $(wildcard $(BUILD_DIR)/*.d)
 
 # *** EOF ***
+$(BUILD_DIR)/stm32c0xx_hal_flash_ex.o $(BUILD_DIR)/stm32c0xx_hal_pwr.o: CFLAGS += -Wno-unused-parameter

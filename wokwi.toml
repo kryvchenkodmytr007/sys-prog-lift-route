@@ -4,3 +4,9 @@ firmware = 'firmware/build/firmware.hex'
 elf = 'firmware/build/firmware.elf'
 rfc2217ServerPort = 47220
 vcdFile = 'lift.vcd'
+
+[[sdcard]]
+part = 'journal'
+image = 'lift.img'
+size = '8M'
+writeback = true

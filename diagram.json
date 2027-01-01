@@ -61,7 +61,7 @@
       "top": 289,
       "left": -195,
       "attrs": {
-        "channelNames": "SCL,SDA,LD4,TX,REF,SCK,CS,RX"
+        "channelNames": "SCL,SDA,ADC,TX,MOSI,SCK,CS,MISO"
       }
     }
   ],
@@ -212,7 +212,7 @@
     ],
     [
       "trace:D2",
-      "nucleo:PA5",
+      "nucleo:PA8",
       "",
       []
     ],
@@ -224,7 +224,7 @@
     ],
     [
       "trace:D4",
-      "nucleo:PA1",
+      "nucleo:PB5",
       "",
       []
     ],
@@ -242,7 +242,7 @@
     ],
     [
       "trace:D7",
-      "nucleo:PA3",
+      "nucleo:PB4",
       "",
       []
     ]

@@ -11,3 +11,4 @@ extern const RegisterBus i2c_port;
 extern const CardBus spi_port;
 int sample_floor(uint16_t *value);
 bool reference_down(void);
+void route_bus_init(void);

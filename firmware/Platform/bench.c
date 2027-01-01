@@ -33,6 +33,7 @@ void run_bench(void)
     uint16_t code=0;
     int a=floor_input_init(), s=journal_port_init();
     printf("BOOT LiftRoute L2 SYS=%lu ADC=%d SPI=%d\r\n",HAL_RCC_GetSysClockFreq(),a,s);
+    route_bus_init();
     int b=bar_open(&bar), m=imu_open(&imu);
     uint8_t wrong=0;
     int nack=i2c_port.read(0x76,0xd0,&wrong,1);

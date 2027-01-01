@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "panel",
+  "model": "directed",
+  "states": [
+    {
+      "id": "s0",
+      "label": "free_key",
+      "initial": true
+    },
+    {
+      "id": "s1",
+      "label": "held"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t0",
+      "source": "s0",
+      "target": "s1",
+      "label": "SAMPLE, три натискання / ZERO"
+    },
+    {
+      "id": "t1",
+      "source": "s1",
+      "target": "s0",
+      "label": "SAMPLE, три відпускання"
+    },
+    {
+      "id": "t2",
+      "source": "s1",
+      "target": "s1",
+      "label": "TEST_KEY / ігнорувати"
+    }
+  ]
+}

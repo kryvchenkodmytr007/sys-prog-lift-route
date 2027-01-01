@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "name": "sensors",
+  "model": "directed",
+  "states": [
+    {
+      "id": "s0",
+      "label": "level",
+      "initial": true
+    },
+    {
+      "id": "s1",
+      "label": "ascending"
+    },
+    {
+      "id": "s2",
+      "label": "descending"
+    },
+    {
+      "id": "s3",
+      "label": "fault"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t0",
+      "source": "s0",
+      "target": "s1",
+      "label": "рух угору"
+    },
+    {
+      "id": "t1",
+      "source": "s0",
+      "target": "s2",
+      "label": "рух униз"
+    },
+    {
+      "id": "t2",
+      "source": "s1",
+      "target": "s0",
+      "label": "стоп або ZERO"
+    },
+    {
+      "id": "t3",
+      "source": "s2",
+      "target": "s0",
+      "label": "стоп або ZERO"
+    },
+    {
+      "id": "t4",
+      "source": "s0",
+      "target": "s3",
+      "label": "три невдачі"
+    },
+    {
+      "id": "t5",
+      "source": "s1",
+      "target": "s3",
+      "label": "три невдачі"
+    },
+    {
+      "id": "t6",
+      "source": "s2",
+      "target": "s3",
+      "label": "три невдачі"
+    },
+    {
+      "id": "t7",
+      "source": "s3",
+      "target": "s0",
+      "label": "канали справні"
+    },
+    {
+      "id": "t8",
+      "source": "s3",
+      "target": "s3",
+      "label": "ZERO / ігнорувати"
+    }
+  ]
+}

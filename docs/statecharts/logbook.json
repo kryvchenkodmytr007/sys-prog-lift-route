@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "logbook",
+  "model": "directed",
+  "states": [
+    {
+      "id": "s0",
+      "label": "waiting",
+      "initial": true
+    },
+    {
+      "id": "s1",
+      "label": "writing"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t0",
+      "source": "s0",
+      "target": "s1",
+      "label": "SAVE / почати SPI"
+    },
+    {
+      "id": "t1",
+      "source": "s1",
+      "target": "s0",
+      "label": "відповідь або збій / SAVED"
+    },
+    {
+      "id": "t2",
+      "source": "s1",
+      "target": "s1",
+      "label": "NEXT_BYTE / продовжити"
+    },
+    {
+      "id": "t3",
+      "source": "s1",
+      "target": "s1",
+      "label": "SAVE / помилка FULL"
+    }
+  ]
+}

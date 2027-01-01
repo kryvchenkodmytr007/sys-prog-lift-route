@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "console",
+  "model": "directed",
+  "states": [
+    {
+      "id": "s0",
+      "label": "live",
+      "initial": true
+    },
+    {
+      "id": "s1",
+      "label": "profile"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t0",
+      "source": "s0",
+      "target": "s1",
+      "label": "LINE S1…S3 / скидання"
+    },
+    {
+      "id": "t1",
+      "source": "s1",
+      "target": "s0",
+      "label": "LINE LIVE"
+    },
+    {
+      "id": "t2",
+      "source": "s1",
+      "target": "s1",
+      "label": "новий профіль"
+    },
+    {
+      "id": "t3",
+      "source": "s0",
+      "target": "s0",
+      "label": "LINE LIVE"
+    }
+  ]
+}

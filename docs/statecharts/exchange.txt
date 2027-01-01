@@ -1,0 +1,13 @@
+PROTOCOL Exchange
+ACTOR k "panel" LAYER 0
+ACTOR s "sensors" LAYER 1
+ACTOR d "logbook" LAYER 2
+ACTOR u "console" LAYER 3
+MESSAGE a k -> s "ZERO, PITCH, BEAT" STYLE solid
+MESSAGE b s -> d "SAVE" STYLE solid
+MESSAGE c d -> k "TEST_KEY" STYLE dashed
+MESSAGE f u -> s "QUERY, CHANGE" STYLE solid
+MESSAGE h s -> u "REPORT, KEYED" STYLE dashed
+MESSAGE i u -> d "EXPORT" STYLE solid
+MESSAGE j d -> u "ROW, LAST, SAVED" STYLE dashed
+END PROTOCOL

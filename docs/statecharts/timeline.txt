@@ -1,0 +1,12 @@
+PROTOCOL S3
+ACTOR s "sensors 3" LAYER 0
+ACTOR d "logbook 1" LAYER 1
+ACTOR p "panel 4" LAYER 2
+ACTOR c "console 2" LAYER 3
+MESSAGE m1 s -> d "1. SAVE" STYLE solid
+MESSAGE m2 d -> d "2. SPI" STYLE dashed
+MESSAGE m3 d -> p "3. TEST_KEY" STYLE solid
+MESSAGE m4 p -> s "4. ZERO" STYLE solid
+MESSAGE m5 s -> c "5. KEYED" STYLE solid
+MESSAGE m6 d -> c "6. SAVED" STYLE dashed
+END PROTOCOL

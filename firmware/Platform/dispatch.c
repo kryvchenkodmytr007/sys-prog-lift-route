@@ -24,7 +24,12 @@ void vApplicationStackOverflowHook(TaskHandle_t task,char *name)
 }
 void vApplicationMallocFailedHook(void) { halt("HEAP",0); }
 void Q_onError(const char *module,int id) { halt(module,id); }
-void QF_onStartup(void) {}
+void QF_onStartup(void)
+{
+    // TIM14 is not clocked. Only its spare vector is used as a software IRQ.
+    NVIC_SetPriority(TIM14_IRQn,3);
+    NVIC_EnableIRQ(TIM14_IRQn);
+}
 void QF_onCleanup(void) {}
 void vApplicationTickHook(void)
 {
@@ -46,7 +51,7 @@ void vPortSetupTimerInterrupt(void)
 // Defer QP and scheduler access until the next open tick, retaining HAL time.
 volatile unsigned active_priority;
 static volatile unsigned char inside[configMAX_PRIORITIES];
-static volatile unsigned delayed,masked;
+static volatile unsigned delayed,masked,divider,wrapped;
 void __real_vPortEnterCritical(void);
 void __real_vPortExitCritical(void);
 void __wrap_vPortEnterCritical(void)
@@ -57,21 +62,35 @@ void __wrap_vPortEnterCritical(void)
 void __wrap_vPortExitCritical(void)
 {
     __real_vPortExitCritical();
-    if (kernel_active && inside[active_priority]) --inside[active_priority];
+    if (kernel_active && inside[active_priority]) {
+        if (!--inside[active_priority] && divider>=1000/HERTZ)
+            NVIC_SetPendingIRQ(TIM14_IRQn);
+    }
+}
+static void service(void);
+void TIM14_IRQHandler(void)
+{
+    if (!inside[active_priority]) service();
 }
 void board_tick(void)
 {
-    static unsigned divider;
-    extern void kernel_tick(void);
     probe_tick();
     if (!kernel_active) return;
     divider++;
     if (inside[active_priority]) { delayed++;if (__get_PRIMASK()) masked++;return; }
+    service();
+}
+static void service(void)
+{
+    extern void kernel_tick(void);
     while (divider>=1000/HERTZ) {
         divider-=1000/HERTZ;
         unsigned start=stamp();
         kernel_tick();
-        record(&tick_time,stamp()-start);
+        unsigned dt=stamp()-start;
+        // SysTick at equal priority cannot update HAL within this ISR.
+        if (dt>UINT32_MAX-1000) { dt+=1000;wrapped++; }
+        record(&tick_time,dt);
     }
 }
 static unsigned sample(void)
@@ -108,6 +127,6 @@ void task_report(void)
         unsigned us=s->ulRunTimeCounter-(s->xTaskNumber<8?prior[s->xTaskNumber]:0);
         say("TASK %s p=%u cpu_us=%u free_B=%u",s->pcTaskName,s->uxCurrentPriority,us,s->usStackHighWaterMark*4u);
     }
-    say("DEFER ticks=%u masked=%u",delayed,masked);
+    say("DEFER ticks=%u masked=%u wraps=%u",delayed,masked,wrapped);
     say("TASKS END msp=%u heap=0",depth());
 }

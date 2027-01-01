@@ -74,7 +74,7 @@ bool transmit(char c)
 // This handoff stays within the interrupt layer. Only the USART interrupt
 // produces lines and only the tick interrupt consumes them. No task reads it.
 typedef struct { unsigned at;char data[16]; } Rx;
-static struct { Rx line[8];volatile unsigned head,tail; } rx;
+static struct { Rx line[12];volatile unsigned head,tail; } rx;
 void USART2_IRQHandler(void)
 {
     static unsigned used;
@@ -84,12 +84,12 @@ void USART2_IRQHandler(void)
     }
     if (!(USART2->ISR & USART_ISR_RXNE_RXFNE)) return;
     unsigned c=USART2->RDR;
-    Rx *slot=rx.line+(rx.head&7);
+    Rx *slot=rx.line+(rx.head%12);
     if (c!='\n' && c!='\r') {
         if (used<15) slot->data[used++]=c;
         else lost++;
     } else if (used) {
-        if (rx.head-rx.tail<7) {
+        if (rx.head-rx.tail<11) {
             slot->at=stamp();
             slot->data[used]=0;
             __DMB();rx.head++;
@@ -100,7 +100,7 @@ void USART2_IRQHandler(void)
 void deliver_lines(BaseType_t *woken)
 {
     for (unsigned n=0;n<4 && rx.tail!=rx.head;n++) {
-        Rx const *slot=rx.line+(rx.tail&7);
+        Rx const *slot=rx.line+(rx.tail%12);
         Message *p;
         Q_NEW_X_FROM_ISR(p,Message,5,LINE);
         if (p) {

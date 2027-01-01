@@ -60,15 +60,18 @@ static uint8_t octet(uint8_t tx)
 }
 
 const CardBus spi_port={cs,octet,HAL_GetTick};
+// Prime once before QF_run. Each INPUT consumes the previous conversion.
 int sample_floor(uint16_t *value)
 {
-    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_8,GPIO_PIN_SET);
-    int r=HAL_ADC_Start(&floor_adc);
-    if (!r) r=HAL_ADC_PollForConversion(&floor_adc,2);
-    if (!r) *value=HAL_ADC_GetValue(&floor_adc);
-    HAL_ADC_Stop(&floor_adc);
-    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_8,GPIO_PIN_RESET);
-    return r ? TIMEOUT : OK;
+    GPIOA->BSRR=GPIO_PIN_8;
+    int rc=TIMEOUT;
+    if (ADC1->ISR & ADC_ISR_EOC) {
+        *value=ADC1->DR;
+        rc=OK;
+    }
+    if (!(ADC1->CR & ADC_CR_ADSTART)) ADC1->CR|=ADC_CR_ADSTART;
+    GPIOA->BRR=GPIO_PIN_8;
+    return rc;
 }
 bool reference_down(void)
 {

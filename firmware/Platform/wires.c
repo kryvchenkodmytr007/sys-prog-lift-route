@@ -11,14 +11,10 @@ void route_bus_init(void)
         .Pull=GPIO_PULLUP,.Speed=GPIO_SPEED_FREQ_HIGH};
     HAL_GPIO_Init(GPIOB,&lines);
 }
-static void gap(void)
+static __attribute__((noinline)) void gap(void)
 {
-    uint32_t begin=SysTick->VAL;
-    for (;;) {
-        uint32_t now=SysTick->VAL;
-        uint32_t ticks=begin>=now ? begin-now : begin+SysTick->LOAD+1-now;
-        if (ticks>=240) break;
-    }
+    // Fixed spacing of the software clock. No polling for a peripheral.
+    __asm volatile(".rept 236\n nop\n .endr" ::: "memory");
 }
 static void line(unsigned pin,bool high)
 {
@@ -31,9 +27,7 @@ bool hold_clock;
 static int high_clock(void)
 {
     line(SCL,true);
-    uint32_t start=HAL_GetTick();
-    while (hold_clock || !(GPIOB->IDR&SCL))
-        if (HAL_GetTick()-start>=2) return TIMEOUT;
+    if (hold_clock || !(GPIOB->IDR&SCL)) return TIMEOUT;
     gap();
     return OK;
 }

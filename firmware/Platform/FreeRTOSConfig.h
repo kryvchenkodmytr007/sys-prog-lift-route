@@ -54,5 +54,9 @@ extern volatile unsigned switches;
 #define configASSERT(x) do { if (!(x)) panic_at(__LINE__); } while (0)
 #define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS()
 #define portGET_RUN_TIME_COUNTER_VALUE() stamp()
+#ifndef PROBE_names
+void peak_queue(void const *,unsigned);
+#define traceQUEUE_RECEIVE(q) peak_queue(q,(q)->uxMessagesWaiting)
+#endif
 #define traceTASK_SWITCHED_IN() (++switches)
 #endif

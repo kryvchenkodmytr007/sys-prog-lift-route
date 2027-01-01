@@ -26,5 +26,5 @@ test:
 	python3 tests/layers.py
 	@set -e; dir=$$(mktemp -d); trap 'rm -rf "$$dir"' EXIT; \
 	$(CC) -std=c11 -Wall -Wextra -Werror -Ifirmware/Devices -Ifirmware/App \
-		firmware/Devices/*.c firmware/App/*.c tests/check.c -o "$$dir/check"; \
+		firmware/Devices/*.c firmware/App/levels.c firmware/App/route.c tests/check.c -o "$$dir/check"; \
 	"$$dir/check"

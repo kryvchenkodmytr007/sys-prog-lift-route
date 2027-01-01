@@ -77,6 +77,11 @@ void say(const char *fmt,...)
     }
     va_end(args);
     *p++='\r';*p++='\n';
+#ifndef PROBE_names
+    extern void enqueue_text(const char *,unsigned);
+    if (kernel_active) { enqueue_text(buf,p-buf);return; }
+#endif
+    // Only cold start or a fatal hook reaches this branch.
     HAL_UART_Transmit(&huart2,(uint8_t *)buf,p-buf,50);
 }
 static void show(const char *label,Range *r)

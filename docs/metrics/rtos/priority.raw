@@ -1,0 +1,37 @@
+BEGIN S3 source=51d313f tick=654
+T S3 t=18 REFERENCE h=0 E=0 SD=0 RX=0/0
+T S3 t=1018 STOPPED h=0 E=0 SD=0 RX=0/0
+T S3 t=2018 SETTLING h=5992 E=0 SD=0 RX=0/0
+PONG us=475
+PONG us=9469
+PONG us=10989
+PONG us=12645
+PONG us=17211
+PONG us=29278
+PONG us=30889
+PONG us=32546
+S3 t=2446 STOPPED Pa=101327 h=5992 mm Z=1000 motion=0 pitch=3121 ref=2 err=0/0/0/0
+REF 3 p0=101255 delay_us=26324
+SD id=1 dh=5992 mm h=5992 ms=1400 write_us=253692 rc=0
+T S3 t=3018 STOPPED h=0 E=0 SD=1 RX=0/0
+T S3 t=4018 STOPPED h=0 E=0 SD=1 RX=0/0
+T S3 t=5018 STOPPED h=0 E=0 SD=1 RX=0/0
+T S3 t=6018 SETTLING h=-5997 E=0 SD=1 RX=0/0
+REF 4 p0=101327 delay_us=26320
+SD id=2 dh=-5997 mm h=-5997 ms=1400 write_us=246038 rc=0
+T S3 t=7018 STOPPED h=0 E=0 SD=2 RX=0/0
+T S3 t=8018 STOPPED h=0 E=0 SD=2 RX=0/0
+T S3 t=9018 STOPPED h=0 E=0 SD=2 RX=0/0
+KERNEL hz=1000 elapsed_us=10005083 switches=17912 tick_n=10005 tick_us=21/42/66
+TASK console p=2 cpu_us=80548 free_B=668
+TASK IDLE p=0 cpu_us=5102638 free_B=376
+TASK sensors p=3 cpu_us=4244304 free_B=628
+TASK panel p=4 cpu_us=302456 free_B=408
+TASK logbook p=1 cpu_us=285636 free_B=380
+TASKS END msp=488 heap=0
+T S3 t=10079 SETTLING h=5826 E=0 SD=2 RX=0/0
+TOTAL S3 t=11017 busy_us=5409863 stack=488 heap=0 errors=0 writes=2 lost=0 ore=0 id=2
+T S3 t=11046 STOPPED h=5992 E=0 SD=2 RX=0/0
+REF 5 p0=101255 delay_us=21324
+SD id=3 dh=5992 mm h=5992 ms=1400 write_us=246011 rc=0
+T S3 t=12018 STOPPED h=0 E=0 SD=3 RX=0/0

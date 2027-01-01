@@ -61,7 +61,7 @@
       "top": 289,
       "left": -195,
       "attrs": {
-        "channelNames": "SCL,SDA,ADC,TX,MOSI,SCK,CS,MISO"
+        "channelNames": "STORE,REQUEST,ACCEPT,IMU,ADC,BEAT,REF,CS"
       }
     }
   ],
@@ -200,49 +200,49 @@
     ],
     [
       "trace:D0",
-      "nucleo:PB8",
+      "nucleo:PA9",
       "",
       []
     ],
     [
       "trace:D1",
-      "nucleo:PB9",
+      "nucleo:PA10",
       "",
       []
     ],
     [
       "trace:D2",
-      "nucleo:PA8",
+      "nucleo:PA4",
       "",
       []
     ],
     [
       "trace:D3",
-      "nucleo:PA2",
+      "nucleo:PB0",
       "",
       []
     ],
     [
       "trace:D4",
-      "nucleo:PB5",
+      "nucleo:PA8",
       "",
       []
     ],
     [
       "trace:D5",
-      "nucleo:PB3",
+      "nucleo:PA5",
       "",
       []
     ],
     [
       "trace:D6",
-      "nucleo:PB6",
+      "nucleo:PA1",
       "",
       []
     ],
     [
       "trace:D7",
-      "nucleo:PB4",
+      "nucleo:PB6",
       "",
       []
     ]

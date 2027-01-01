@@ -27,11 +27,12 @@ static void line(unsigned pin,bool high)
     if (high) GPIOB->MODER&=~mask;
     else GPIOB->MODER|=mask;
 }
+bool hold_clock;
 static int high_clock(void)
 {
     line(SCL,true);
     uint32_t start=HAL_GetTick();
-    while (!(GPIOB->IDR&SCL))
+    while (hold_clock || !(GPIOB->IDR&SCL))
         if (HAL_GetTick()-start>=2) return TIMEOUT;
     gap();
     return OK;

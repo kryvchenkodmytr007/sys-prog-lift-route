@@ -6,3 +6,5 @@ wokwi.vcd
 *.img.tmp
 *.vcd
 __pycache__/
+
+!docs/captures/**/*.vcd

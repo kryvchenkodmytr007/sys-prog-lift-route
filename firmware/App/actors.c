@@ -241,7 +241,8 @@ STATE(tracking,Sensors)
     }
     if (me->b || me->m) {
         unavailable(&me->route);
-        if (me->bad<3 && ++me->bad==3) {
+        bool trial=(me->b && e->sig==PHASE) || (me->m && e->sig==SENSE);
+        if (trial && me->bad<3 && ++me->bad==3) {
             value(console,FAULT,4,1);
             return Q_TRAN(&fault);
         }
@@ -249,6 +250,7 @@ STATE(tracking,Sensors)
     }
     if (me->bad>=3) value(console,FAULT,4,0);
     me->bad=0;
+    if (e->sig==SENSE && me->route.mode!=LOST) { DONE; }
     if (me->route.mode==ASCEND) return Q_TRAN(&ascending);
     if (me->route.mode==DESCEND) return Q_TRAN(&descending);
     if (me->route.mode==STOPPED || me->route.mode==LOST) return Q_TRAN(&level);
@@ -271,17 +273,20 @@ STATE(sensor_boot,Sensors)
     return Q_TRAN(&level);
 }
 
-// Console owns both the UART transmitter and its software FIFO. The BSP
-// formatter invokes this sink only in its dispatch context after startup.
+// One reply per dispatch. TX continuations go before later requests.
+// Input may continue to arrive, but it cannot interleave two replies.
+static void drain(void)
+{
+    static QEvt const tx=QEVT_INITIALIZER(SEND_BYTE);
+    QACTIVE_POST_LIFO(console,&tx);
+}
 void enqueue_text(char const *p,unsigned n)
 {
-    unsigned used=(port.head+sizeof port.tx-port.tail)%sizeof port.tx;
-    if (used+n>=sizeof port.tx) { port.errors++;return; }
-    for (unsigned i=0;i<n;i++) {
-        port.tx[port.head++]=p[i];
-        if (port.head==sizeof port.tx) port.head=0;
-    }
-    if (!used) { POST(console,SEND_BYTE); }
+    if (port.head+n>sizeof port.tx) { port.errors++;return; }
+    bool first=!port.head;
+    memcpy(port.tx+port.head,p,n);
+    port.head+=n;
+    if (first) drain();
 }
 static unsigned elapsed(Console *me) { return clock_ms()-me->origin; }
 static void total(Console *me)
@@ -335,8 +340,9 @@ STATE(listening,Console)
     Message const *p=DATA;
     switch(e->sig) {
     case SEND_BYTE:
-        if (transmit(me->tx[me->tail]) && ++me->tail==sizeof me->tx) me->tail=0;
-        if (me->tail!=me->head) { POST(console,SEND_BYTE); }
+        if (me->tail<me->head && transmit(me->tx[me->tail])) me->tail++;
+        if (me->tail<me->head) drain();
+        else me->tail=me->head=0;
         break;
     case LINE: {
         int mode=command(me,p);

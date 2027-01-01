@@ -14,6 +14,7 @@ static volatile unsigned hooks;
 static void halt(const char *reason,int line)
 {
     __disable_irq();
+    kernel_active=0;
     while (!(USART2->ISR&USART_ISR_TXE_TXFNF)) {}
     say("FATAL %s at=%d",reason,line);
     for (;;) {}
@@ -32,12 +33,12 @@ void dispatch_init(void)
 }
 void lock_output(void)
 {
-    if (kernel_active && !__get_PRIMASK())
+    if (kernel_active)
         configASSERT(xSemaphoreTake(output,pdMS_TO_TICKS(200))==pdTRUE);
 }
 void unlock_output(void)
 {
-    if (kernel_active && !__get_PRIMASK()) configASSERT(xSemaphoreGive(output));
+    if (kernel_active) configASSERT(xSemaphoreGive(output));
 }
 void wake_console(void)
 {

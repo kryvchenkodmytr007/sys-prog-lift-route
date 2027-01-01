@@ -1,4 +1,5 @@
 #include "scope.h"
+#include "dispatch.h"
 #include <stdarg.h>
 Timing timing[NJOBS];
 volatile unsigned lost,ore;
@@ -42,6 +43,7 @@ void USART2_IRQHandler(void)
         if (c=='\n'||c=='\r') arrival[i]=stamp();
         __DMB();
         head=i+1;
+        if (c==10 || c==13) wake_console();
     }
 }
 int take(char *cmd,unsigned *received)
@@ -125,7 +127,9 @@ void say(const char *fmt,...)
     }
     va_end(args);
     *p++='\r';*p++='\n';
+    lock_output();
     HAL_UART_Transmit(&huart2,(uint8_t *)buf,p-buf,50);
+    unlock_output();
 }
 static void show(const char *label,Range *r)
 {

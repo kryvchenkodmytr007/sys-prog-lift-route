@@ -61,6 +61,21 @@ Core/Src/system_stm32c0xx.c
 
 C_SOURCES += $(wildcard Platform/*.c Devices/*.c App/*.c) $(addprefix Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_,adc.c adc_ex.c spi.c spi_ex.c)
 
+RTOS = Middlewares/FreeRTOS
+PORT = $(RTOS)/portable/GCC/ARM_CM0
+C_SOURCES += $(addprefix $(RTOS)/,tasks.c queue.c list.c) $(PORT)/port.c $(PORT)/portasm.c
+HERTZ ?= 1000
+ifneq ($(DIAG),)
+C_SOURCES += Diagnostics/$(DIAG).c
+C_SOURCES := $(filter-out Platform/bench.c,$(C_SOURCES))
+endif
+ifeq ($(DIAG),heap)
+C_SOURCES += $(RTOS)/portable/MemMang/heap_4.c
+EXPERIMENT += -DHEAP_TEST
+endif
+CFLAGS += -I$(RTOS)/include -I$(PORT) -DHERTZ=$(HERTZ) $(EXPERIMENT)
+$(BUILD_DIR)/port.o: CFLAGS += -DSysTick_Handler=kernel_tick
+
 # ASM sources
 ASM_SOURCES =  \
 startup_stm32c031xx.s

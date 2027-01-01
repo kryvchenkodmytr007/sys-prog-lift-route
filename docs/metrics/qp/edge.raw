@@ -1,0 +1,665 @@
+BEGIN S0 source=ea6bcc0 tick=612263
+REF 62 p0=0 delay_us=0
+T S0 t=229 STOPPED h=0 E=0 SD=0 RX=0/0
+T S0 t=1229 STOPPED h=0 E=0 SD=0 RX=0/0
+BUS FAIL t=1409
+BMP err=1 t=1428
+SENSOR err=1 t=1628
+T S0 t=2228 LOST h=0 E=2 SD=0 RX=0/0
+S0 t=2608 LOST Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=62 err=1/0/0/0
+BUS RECOVER t=3100
+BMP err=0 t=3136
+SENSOR err=0 t=3141
+T S0 t=3229 STOPPED h=0 E=2 SD=0 RX=0/0
+S0 t=3813 STOPPED Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=62 err=0/0/0/0
+T S0 t=4229 STOPPED h=0 E=2 SD=0 RX=0/0
+BUS IMUFAIL t=4409
+IMU err=1 t=4424
+SENSOR err=1 t=4463
+T S0 t=5225 LOST h=0 E=4 SD=0 RX=0/0
+S0 t=5604 LOST Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=62 err=0/1/0/0
+BUS RECOVER t=6117
+IMU err=0 t=6133
+SENSOR err=0 t=6138
+T S0 t=6229 STOPPED h=0 E=4 SD=0 RX=0/0
+S0 t=6814 STOPPED Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=62 err=0/0/0/0
+T S0 t=7229 STOPPED h=0 E=4 SD=0 RX=0/0
+BUS TIMEOUT t=7410
+IMU err=2 t=7424
+BMP err=2 t=7428
+SENSOR err=1 t=7443
+T S0 t=8224 LOST h=0 E=7 SD=0 RX=0/0
+S0 t=8621 LOST Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=62 err=2/2/0/0
+BUS RECOVER t=9117
+IMU err=0 t=9141
+BMP err=0 t=9153
+SENSOR err=0 t=9160
+T S0 t=9229 STOPPED h=0 E=7 SD=0 RX=0/0
+S0 t=9814 STOPPED Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=62 err=0/0/0/0
+T S0 t=10229 STOPPED h=0 E=7 SD=0 RX=0/0
+BEGIN S3 source=ea6bcc0 tick=622691
+T S3 t=801 STOPPED h=0 E=0 SD=0 RX=0/0
+T S3 t=1801 SETTLING h=5992 E=0 SD=0 RX=0/0
+PONG us=1364
+PONG us=4533
+PONG us=7532
+PONG us=18690
+PONG us=9891
+PONG us=20871
+PONG us=24742
+PONG us=28074
+PONG us=7318
+PONG us=9971
+PONG us=12959
+PONG us=17215
+PONG us=10962
+PONG us=14831
+PONG us=18162
+PONG us=26763
+PONG us=656
+PONG us=4027
+PONG us=7015
+PONG us=17509
+PONG us=6564
+PONG us=21890
+PONG us=25892
+PONG us=29122
+PONG us=23878
+PONG us=26874
+PONG us=30105
+PONG us=34431
+PONG us=11680
+PONG us=15627
+PONG us=19784
+PONG us=28380
+PONG us=17507
+PONG us=20734
+PONG us=24067
+PONG us=35801
+PONG us=9999
+PONG us=21993
+PONG us=25910
+PONG us=29242
+PONG us=24106
+PONG us=27996
+PONG us=31328
+PONG us=34664
+PONG us=29452
+PONG us=32361
+PONG us=36659
+PONG us=45291
+PONG us=18800
+PONG us=22089
+PONG us=25390
+PONG us=35166
+PONG us=24242
+PONG us=38213
+PONG us=42108
+PONG us=46470
+REF 64 p0=101255 delay_us=24523
+T S3 t=2801 STOPPED h=0 E=0 SD=0 RX=0/0
+SD id=57 dh=5992 mm h=5992 ms=1401 write_us=410395 rc=0
+T S3 t=3801 STOPPED h=0 E=0 SD=1 RX=0/0
+LOG id=56 ref=59 dh=5992 h=5992 ms=1400 crc=3597332560
+LOG id=57 ref=63 dh=5992 h=5992 ms=1401 crc=4237937662
+LOG id=50 ref=53 dh=5992 h=5992 ms=1400 crc=2717755077
+LOG id=51 ref=54 dh=-5997 h=-5997 ms=1400 crc=2719789225
+LOG id=52 ref=55 dh=5992 h=5992 ms=1400 crc=2726174323
+LOG id=53 ref=56 dh=-5997 h=-5997 ms=1400 crc=113105879
+LOG id=54 ref=57 dh=5992 h=5992 ms=1400 crc=1211276884
+LOG id=55 ref=58 dh=-5997 h=-5997 ms=1400 crc=1272154168
+LOG END
+TOTAL S3 t=4607 busy_us=2245814 stack=560 heap=0 errors=0 writes=1 lost=0 ore=0 id=57
+INPUT n=461 us=79/87/298
+JITTER n=460 us=9/72/368
+MISS=0 bins=437/23/0/0/0
+IMU n=231 us=4211/4338/5368
+JITTER n=230 us=0/27/802
+MISS=0 bins=218/10/2/0/0
+AIR n=47 us=4971/4987/5201
+JITTER n=45 us=0/111/612
+MISS=0 bins=37/0/8/0/0
+FSM n=47 us=95/152/753
+JITTER n=46 us=0/100/1966
+MISS=0 bins=39/4/2/1/0
+SD n=1 us=410395/410395/410395
+RX n=57 us=144/697/6801
+LED n=4 us=111/117/120
+JITTER n=3 us=0/2/3
+MISS=0 bins=3/0/0/0/0
+LOOP n=0 us=0/0/0
+REF n=1 us=24523/24523/24523
+CMD n=58 us=656/21389/46470
+KERNEL hz=1000 elapsed_us=4629126 switches=1292 tick_n=4635 tick_us=52/71/590
+TASK console p=2 cpu_us=423204 free_B=456
+TASK IDLE p=0 cpu_us=2362818 free_B=372
+TASK logbook p=1 cpu_us=262032 free_B=472
+TASK sensors p=3 cpu_us=1371372 free_B=500
+TASK panel p=4 cpu_us=204507 free_B=356
+DEFER ticks=19671 masked=15668 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=9/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=13/22 now=21 block=36 lost=0 ore=0
+END ea6bcc0
+T S3 t=5031 STOPPED h=0 E=0 SD=1 RX=0/0
+BEGIN S1 source=ea6bcc0 tick=628313
+T S1 t=179 STOPPED h=0 E=0 SD=0 RX=0/0
+PONG us=7263
+PONG us=10914
+PONG us=14205
+PONG us=22793
+T S1 t=1179 STOPPED h=0 E=0 SD=0 RX=0/0
+TOTAL S1 t=1620 busy_us=596651 stack=560 heap=0 errors=0 writes=0 lost=0 ore=0 id=57
+INPUT n=162 us=79/87/184
+JITTER n=161 us=44/80/1642
+MISS=0 bins=154/6/0/1/0
+IMU n=81 us=4208/4329/5370
+JITTER n=80 us=0/22/404
+MISS=0 bins=75/5/0/0/0
+AIR n=16 us=4975/4982/4987
+JITTER n=15 us=0/162/610
+MISS=0 bins=11/0/4/0/0
+FSM n=16 us=94/103/107
+JITTER n=15 us=0/145/992
+MISS=0 bins=12/1/2/0/0
+SD n=0 us=0/0/0
+RX n=4 us=400/419/444
+LED n=2 us=112/115/119
+JITTER n=1 us=0/0/0
+MISS=0 bins=1/0/0/0/0
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=5 us=343/11103/22793
+KERNEL hz=1000 elapsed_us=1635758 switches=447 tick_n=1636 tick_us=52/69/398
+TASK console p=2 cpu_us=51813 free_B=456
+TASK IDLE p=0 cpu_us=1023453 free_B=372
+TASK logbook p=1 cpu_us=327 free_B=472
+TASK sensors p=3 cpu_us=476979 free_B=500
+TASK panel p=4 cpu_us=71634 free_B=356
+DEFER ticks=19871 masked=15823 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=9/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=13/22 now=21 block=36 lost=0 ore=0
+END ea6bcc0
+T S1 t=2179 STOPPED h=0 E=0 SD=0 RX=0/0
+BEGIN S1 source=ea6bcc0 tick=630513
+PONG us=6460
+PONG us=9115
+PONG us=12115
+PONG us=15397
+PONG us=24008
+PONG us=27976
+PONG us=31225
+PONG us=39827
+PONG us=43175
+PONG us=47075
+PONG us=50420
+PONG us=60175
+T S1 t=979 STOPPED h=0 E=0 SD=0 RX=0/0
+TOTAL S1 t=1625 busy_us=618376 stack=560 heap=0 errors=0 writes=0 lost=0 ore=0 id=57
+INPUT n=162 us=79/86/88
+JITTER n=161 us=22/66/362
+MISS=0 bins=159/2/0/0/0
+IMU n=81 us=4210/4351/6947
+JITTER n=80 us=0/13/399
+MISS=0 bins=78/2/0/0/0
+AIR n=16 us=4975/4982/4985
+JITTER n=15 us=0/83/603
+MISS=0 bins=13/0/2/0/0
+FSM n=16 us=94/103/105
+JITTER n=15 us=0/0/2
+MISS=0 bins=15/0/0/0/0
+SD n=0 us=0/0/0
+RX n=12 us=305/897/5701
+LED n=1 us=111/111/111
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=13 us=711/28283/60175
+KERNEL hz=1000 elapsed_us=1640159 switches=449 tick_n=1640 tick_us=52/70/506
+TASK console p=2 cpu_us=75725 free_B=456
+TASK IDLE p=0 cpu_us=1005961 free_B=372
+TASK logbook p=1 cpu_us=328 free_B=472
+TASK panel p=4 cpu_us=71814 free_B=356
+TASK sensors p=3 cpu_us=483275 free_B=500
+DEFER ticks=20064 masked=15988 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=12/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=10/22 now=21 block=36 lost=0 ore=0
+END ea6bcc0
+T S1 t=2010 STOPPED h=0 E=0 SD=0 RX=0/0
+BEGIN S1 source=ea6bcc0 tick=632735
+PONG us=1069
+PONG us=10504
+PONG us=18241
+PONG us=22221
+PONG us=25450
+PONG us=28768
+PONG us=37396
+PONG us=41298
+PONG us=44635
+PONG us=47996
+PONG us=57772
+PONG us=64445
+PONG us=75620
+PONG us=79511
+PONG us=82842
+PONG us=91481
+PONG us=94851
+PONG us=98751
+PONG us=99932
+T S1 t=757 STOPPED h=0 E=0 SD=0 RX=25/0
+TOTAL S1 t=1608 busy_us=648350 stack=560 heap=0 errors=0 writes=0 lost=25 ore=0 id=57
+INPUT n=161 us=79/86/107
+JITTER n=160 us=22/82/1826
+MISS=0 bins=152/7/0/1/0
+IMU n=81 us=4211/4317/4378
+JITTER n=80 us=0/35/1755
+MISS=0 bins=76/3/0/1/0
+AIR n=16 us=4975/4981/4986
+JITTER n=15 us=0/81/607
+MISS=0 bins=13/0/2/0/0
+FSM n=16 us=94/103/106
+JITTER n=15 us=0/15/116
+MISS=0 bins=13/2/0/0/0
+SD n=0 us=0/0/0
+RX n=19 us=337/458/1022
+LED n=1 us=111/111/111
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=20 us=971/51187/99932
+KERNEL hz=1000 elapsed_us=1623384 switches=444 tick_n=1623 tick_us=52/71/504
+TASK console p=2 cpu_us=109387 free_B=456
+TASK IDLE p=0 cpu_us=964501 free_B=372
+TASK logbook p=1 cpu_us=327 free_B=472
+TASK sensors p=3 cpu_us=474905 free_B=500
+TASK panel p=4 cpu_us=71357 free_B=356
+DEFER ticks=20278 masked=16170 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=18/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=5/22 now=21 block=36 lost=25 ore=0
+END ea6bcc0
+T S1 t=2000 STOPPED h=0 E=0 SD=0 RX=25/0
+BEGIN S1 source=ea6bcc0 tick=634939
+PONG us=1442
+PONG us=16043
+PONG us=20683
+PONG us=24016
+PONG us=32610
+PONG us=36491
+PONG us=39823
+PONG us=43164
+PONG us=52955
+PONG us=56959
+PONG us=62964
+PONG us=74661
+PONG us=78014
+PONG us=81400
+PONG us=90040
+PONG us=93953
+PONG us=97283
+PONG us=105928
+PONG us=100236
+T S1 t=553 STOPPED h=0 E=0 SD=0 RX=85/0
+T S1 t=1553 STOPPED h=0 E=0 SD=0 RX=85/0
+TOTAL S1 t=1592 busy_us=656563 stack=560 heap=0 errors=0 writes=0 lost=85 ore=0 id=57
+INPUT n=160 us=78/87/127
+JITTER n=159 us=21/76/442
+MISS=0 bins=148/11/0/0/0
+IMU n=80 us=4205/4339/6102
+JITTER n=79 us=0/45/845
+MISS=0 bins=72/5/2/0/0
+AIR n=16 us=4972/4981/4986
+JITTER n=15 us=0/126/605
+MISS=0 bins=12/0/3/0/0
+FSM n=16 us=94/103/105
+JITTER n=15 us=0/17/105
+MISS=0 bins=13/2/0/0/0
+SD n=0 us=0/0/0
+RX n=19 us=338/846/8161
+LED n=2 us=111/114/118
+JITTER n=1 us=0/0/0
+MISS=0 bins=1/0/0/0/0
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=20 us=897/55478/105928
+KERNEL hz=1000 elapsed_us=1608455 switches=443 tick_n=1609 tick_us=52/72/521
+TASK console p=2 cpu_us=116843 free_B=456
+TASK IDLE p=0 cpu_us=935468 free_B=372
+TASK logbook p=1 cpu_us=326 free_B=472
+TASK sensors p=3 cpu_us=473290 free_B=500
+TASK panel p=4 cpu_us=70448 free_B=356
+DEFER ticks=20490 masked=16336 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=18/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=5/22 now=21 block=36 lost=85 ore=0
+END ea6bcc0
+BEGIN S1 source=ea6bcc0 tick=637144
+PONG us=1489
+PONG us=15736
+PONG us=21817
+PONG us=31218
+PONG us=35118
+PONG us=38451
+PONG us=48878
+PONG us=52803
+PONG us=58910
+PONG us=70630
+PONG us=73975
+PONG us=77317
+PONG us=85923
+PONG us=89817
+PONG us=93191
+PONG us=96442
+PONG us=105158
+PONG us=109253
+PONG us=104259
+T S1 t=427 STOPPED h=0 E=0 SD=0 RX=145/0
+T S1 t=1348 STOPPED h=0 E=0 SD=0 RX=145/0
+TOTAL S1 t=1608 busy_us=660634 stack=560 heap=0 errors=0 writes=0 lost=145 ore=0 id=57
+INPUT n=161 us=79/87/181
+JITTER n=160 us=20/82/586
+MISS=0 bins=149/10/1/0/0
+IMU n=80 us=4205/4362/8091
+JITTER n=79 us=0/39/1040
+MISS=0 bins=73/5/0/1/0
+AIR n=16 us=4972/4981/4985
+JITTER n=15 us=0/159/607
+MISS=0 bins=11/0/4/0/0
+FSM n=16 us=94/103/105
+JITTER n=15 us=0/7/53
+MISS=0 bins=15/0/0/0/0
+SD n=0 us=0/0/0
+RX n=19 us=347/976/6505
+LED n=2 us=111/115/119
+JITTER n=1 us=0/0/0
+MISS=0 bins=1/0/0/0/0
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=20 us=633/60550/109253
+KERNEL hz=1000 elapsed_us=1619105 switches=445 tick_n=1619 tick_us=52/72/570
+TASK console p=2 cpu_us=116990 free_B=456
+TASK IDLE p=0 cpu_us=942654 free_B=372
+TASK logbook p=1 cpu_us=327 free_B=472
+TASK sensors p=3 cpu_us=479800 free_B=500
+TASK panel p=4 cpu_us=72341 free_B=356
+DEFER ticks=20713 masked=16520 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=18/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=5/22 now=21 block=36 lost=145 ore=0
+END ea6bcc0
+BEGIN S1 source=ea6bcc0 tick=639350
+T S1 t=142 STOPPED h=0 E=0 SD=0 RX=0/0
+PONG us=9774
+PONG us=15429
+PONG us=29041
+PONG us=32352
+PONG us=35584
+PONG us=45443
+PONG us=49374
+PONG us=63185
+PONG us=67206
+PONG us=70559
+PONG us=74793
+PONG us=82429
+PONG us=86422
+PONG us=89660
+PONG us=98417
+PONG us=101672
+PONG us=105877
+PONG us=106805
+PONG us=109129
+T S1 t=1142 STOPPED h=0 E=0 SD=0 RX=205/0
+TOTAL S1 t=1590 busy_us=657566 stack=560 heap=0 errors=0 writes=0 lost=205 ore=0 id=57
+INPUT n=160 us=78/86/105
+JITTER n=159 us=12/73/369
+MISS=0 bins=150/9/0/0/0
+IMU n=80 us=4205/4403/8746
+JITTER n=79 us=0/42/727
+MISS=0 bins=73/4/2/0/0
+AIR n=16 us=4972/4982/4985
+JITTER n=15 us=0/164/608
+MISS=0 bins=11/0/4/0/0
+FSM n=16 us=94/103/105
+JITTER n=15 us=0/2/17
+MISS=0 bins=15/0/0/0/0
+SD n=0 us=0/0/0
+RX n=19 us=346/850/5738
+LED n=2 us=111/115/119
+JITTER n=1 us=0/0/0
+MISS=0 bins=1/0/0/0/0
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=20 us=438/63679/109129
+KERNEL hz=1000 elapsed_us=1606035 switches=442 tick_n=1606 tick_us=52/73/500
+TASK console p=2 cpu_us=123006 free_B=456
+TASK IDLE p=0 cpu_us=932058 free_B=372
+TASK logbook p=1 cpu_us=328 free_B=472
+TASK sensors p=3 cpu_us=478386 free_B=500
+TASK panel p=4 cpu_us=71292 free_B=356
+DEFER ticks=20943 masked=16706 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=18/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=5/22 now=21 block=36 lost=205 ore=0
+END ea6bcc0
+T S1 t=2142 STOPPED h=0 E=0 SD=0 RX=205/0
+BEGIN S1 source=ea6bcc0 tick=641537
+PONG us=1389
+PONG us=18010
+PONG us=24344
+PONG us=41193
+PONG us=44833
+PONG us=53563
+PONG us=57445
+PONG us=60789
+PONG us=70550
+PONG us=74492
+PONG us=80567
+PONG us=91624
+PONG us=95609
+PONG us=98848
+PONG us=107487
+PONG us=111696
+PONG us=115236
+PONG us=118792
+PONG us=116497
+PONG us=114175
+PONG us=101219
+T S1 t=955 STOPPED h=0 E=0 SD=0 RX=375/0
+TOTAL S1 t=1593 busy_us=667111 stack=560 heap=0 errors=0 writes=0 lost=375 ore=0 id=57
+INPUT n=160 us=79/87/155
+JITTER n=159 us=38/74/522
+MISS=0 bins=152/6/1/0/0
+IMU n=80 us=4204/4396/7651
+JITTER n=79 us=0/41/1115
+MISS=0 bins=74/3/1/1/0
+AIR n=16 us=4971/4981/4983
+JITTER n=15 us=0/80/603
+MISS=0 bins=13/0/2/0/0
+FSM n=16 us=93/103/105
+JITTER n=15 us=0/0/1
+MISS=0 bins=15/0/0/0/0
+SD n=0 us=0/0/0
+RX n=21 us=355/734/5734
+LED n=1 us=111/111/111
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=22 us=1389/72772/118792
+KERNEL hz=1000 elapsed_us=1604049 switches=439 tick_n=1604 tick_us=52/75/538
+TASK console p=2 cpu_us=122426 free_B=456
+TASK IDLE p=0 cpu_us=926416 free_B=372
+TASK logbook p=1 cpu_us=327 free_B=472
+TASK sensors p=3 cpu_us=477473 free_B=500
+TASK panel p=4 cpu_us=71734 free_B=356
+DEFER ticks=21174 masked=16890 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=18/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=5/22 now=21 block=36 lost=375 ore=0
+END ea6bcc0
+T S1 t=1980 STOPPED h=0 E=0 SD=0 RX=375/0
+BEGIN S1 source=ea6bcc0 tick=643730
+PONG us=465
+PONG us=17135
+PONG us=33557
+PONG us=38235
+PONG us=46873
+PONG us=50900
+PONG us=54146
+PONG us=57476
+PONG us=72274
+PONG us=97914
+PONG us=112115
+PONG us=115661
+PONG us=124494
+PONG us=128679
+PONG us=132235
+PONG us=141088
+PONG us=145632
+PONG us=148821
+PONG us=141595
+PONG us=135024
+PONG us=108859
+PONG us=115042
+PONG us=127038
+PONG us=130582
+PONG us=139399
+PONG us=135105
+PONG us=104538
+T S1 t=762 STOPPED h=0 E=0 SD=0 RX=825/0
+TOTAL S1 t=1554 busy_us=695868 stack=560 heap=0 errors=0 writes=0 lost=825 ore=0 id=57
+INPUT n=157 us=79/91/587
+JITTER n=156 us=4/113/2814
+MISS=0 bins=146/7/1/2/0
+IMU n=78 us=4205/4503/9322
+JITTER n=77 us=0/113/2740
+MISS=0 bins=69/2/4/2/0
+AIR n=15 us=4973/5279/9446
+JITTER n=15 us=0/430/2656
+MISS=0 bins=10/0/2/3/0
+FSM n=15 us=93/124/420
+JITTER n=14 us=0/922/6458
+MISS=0 bins=12/0/0/2/0
+SD n=0 us=0/0/0
+RX n=27 us=341/1082/10026
+LED n=1 us=111/111/111
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=28 us=465/94849/148821
+KERNEL hz=1000 elapsed_us=1582559 switches=437 tick_n=1583 tick_us=52/80/708
+TASK console p=2 cpu_us=155507 free_B=456
+TASK IDLE p=0 cpu_us=864480 free_B=372
+TASK logbook p=1 cpu_us=326 free_B=472
+TASK panel p=4 cpu_us=71485 free_B=356
+TASK sensors p=3 cpu_us=481779 free_B=500
+DEFER ticks=21403 masked=17072 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=18/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=5/22 now=21 block=36 lost=825 ore=0
+END ea6bcc0
+T S1 t=1949 STOPPED h=0 E=0 SD=0 RX=825/0
+BEGIN S1 source=ea6bcc0 tick=645897
+PONG us=1853
+PONG us=28437
+PONG us=45448
+PONG us=62150
+PONG us=77957
+PONG us=85440
+PONG us=104143
+PONG us=122094
+PONG us=125615
+PONG us=140260
+PONG us=157448
+PONG us=164117
+PONG us=181437
+PONG us=200912
+PONG us=222623
+PONG us=240038
+PONG us=248888
+PONG us=252438
+PONG us=234942
+PONG us=221996
+PONG us=213477
+PONG us=201176
+PONG us=198221
+PONG us=190184
+PONG us=169690
+PONG us=175899
+PONG us=177055
+PONG us=162804
+PONG us=159859
+PONG us=151311
+PONG us=135965
+PONG us=117786
+T S1 t=654 STOPPED h=0 E=0 SD=0 RX=2400/0
+TOTAL S1 t=1460 busy_us=748306 stack=560 heap=0 errors=0 writes=0 lost=2400 ore=0 id=57
+INPUT n=146 us=79/91/156
+JITTER n=145 us=1/78/371
+MISS=0 bins=126/19/0/0/0
+IMU n=73 us=4209/4770/7740
+JITTER n=72 us=0/143/3644
+MISS=0 bins=64/3/3/2/0
+AIR n=15 us=4972/5956/10491
+JITTER n=13 us=0/655/4161
+MISS=0 bins=10/0/1/2/0
+FSM n=15 us=93/111/199
+JITTER n=14 us=0/3715/25506
+MISS=0 bins=9/1/1/1/2
+SD n=0 us=0/0/0
+RX n=32 us=352/585/1808
+LED n=1 us=111/111/111
+LOOP n=0 us=0/0/0
+REF n=0 us=0/0/0
+CMD n=33 us=1121/150690/252438
+KERNEL hz=1000 elapsed_us=1473780 switches=406 tick_n=1474 tick_us=52/97/676
+TASK console p=2 cpu_us=209618 free_B=456
+TASK IDLE p=0 cpu_us=708950 free_B=372
+TASK logbook p=1 cpu_us=426 free_B=472
+TASK panel p=4 cpu_us=69838 free_B=356
+TASK sensors p=3 cpu_us=485694 free_B=488
+DEFER ticks=21662 masked=17280 wraps=0
+TASKS END msp=560 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=18/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=5/22 now=21 block=36 lost=2400 ore=0
+END ea6bcc0
+T S1 t=1855 STOPPED h=0 E=0 SD=0 RX=2400/0
+BEGIN S0 source=ea6bcc0 tick=647970
+LOG id=56 ref=59 dh=5992 h=5992 ms=1400 crc=3597332560
+T S0 t=523 STOPPED h=0 E=0 SD=0 RX=0/0
+LOG id=57 ref=63 dh=5992 h=5992 ms=1401 crc=4237937662
+LOG id=50 ref=53 dh=5992 h=5992 ms=1400 crc=2717755077
+LOG id=51 ref=54 dh=-5997 h=-5997 ms=1400 crc=2719789225
+LOG id=52 ref=55 dh=5992 h=5992 ms=1400 crc=2726174323
+LOG id=53 ref=56 dh=-5997 h=-5997 ms=1400 crc=113105879
+LOG id=54 ref=57 dh=5992 h=5992 ms=1400 crc=1211276884
+LOG id=55 ref=58 dh=-5997 h=-5997 ms=1400 crc=1272154168
+LOG END
+T S0 t=1522 STOPPED h=0 E=0 SD=0 RX=0/0

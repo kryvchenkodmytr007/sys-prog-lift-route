@@ -1,0 +1,9 @@
+BOOT QP fault 5
+KERNEL hz=1000 elapsed_us=255247 switches=1 tick_n=255 tick_us=32/38/44
+TASK sensor p=4 cpu_us=0 free_B=984
+TASK logbook p=1 cpu_us=5558 free_B=1000
+TASK IDLE p=0 cpu_us=0 free_B=376
+TASK medium p=2 cpu_us=0 free_B=1132
+DEFER ticks=6 masked=6 wraps=0
+TASKS END msp=448 heap=0
+DONE self=1125 us=250199 low_runs=0

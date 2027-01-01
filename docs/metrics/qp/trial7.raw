@@ -1,0 +1,4 @@
+BOOT QP fault 7
+SPI mutex=1 n=32 us=59404/59408/59411 peak_high=1
+SPI mutex=0 n=32 us=75153/75157/75162 peak_high=1
+DONE transactions=64

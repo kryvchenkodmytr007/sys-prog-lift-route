@@ -1,0 +1,4 @@
+BOOT QP fault 6
+RTC split=1 alert_us=292 abort_us=771 ignored=1
+RTC split=0 alert_us=25688 abort_us=56387 ignored=2
+DONE accepted=0

@@ -1,0 +1,104 @@
+BEGIN S2 source=ea6bcc0 tick=613
+T S2 t=879 STOPPED h=0 E=0 SD=0 RX=0/0
+T S2 t=1879 SETTLING h=5992 E=0 SD=0 RX=0/0
+REF 3 p0=101255 delay_us=23888
+T S2 t=2879 STOPPED h=0 E=0 SD=0 RX=0/0
+SD id=1 dh=5992 mm h=5992 ms=1400 write_us=410812 rc=0
+BUS FAIL t=2965
+BMP err=1 t=2978
+SENSOR err=1 t=3178
+T S2 t=3878 LOST h=0 E=2 SD=1 RX=0/0
+S2 t=3961 LOST Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=3 err=1/0/0/0
+T S2 t=4878 LOST h=0 E=2 SD=1 RX=0/0
+BUS RECOVER t=4971
+BMP err=0 t=4991
+SENSOR err=0 t=5003
+S2 t=5358 STOPPED Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=3 err=0/0/0/0
+T S2 t=5879 STOPPED h=0 E=2 SD=1 RX=0/0
+T S2 t=6879 STOPPED h=0 E=2 SD=1 RX=0/0
+BUS IMUFAIL t=6960
+IMU err=1 t=6974
+SENSOR err=1 t=7013
+T S2 t=7875 LOST h=0 E=4 SD=1 RX=0/0
+S2 t=7989 LOST Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=3 err=0/1/0/0
+T S2 t=8875 LOST h=0 E=4 SD=1 RX=0/0
+BUS RECOVER t=8966
+IMU err=0 t=8983
+SENSOR err=0 t=8987
+T S2 t=9879 STOPPED h=0 E=4 SD=1 RX=0/0
+S2 t=9961 STOPPED Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=3 err=0/0/0/0
+T S2 t=10879 STOPPED h=0 E=4 SD=1 RX=0/0
+BUS TIMEOUT t=10957
+IMU err=2 t=10974
+BMP err=2 t=10978
+SENSOR err=1 t=10993
+T S2 t=11874 LOST h=0 E=7 SD=1 RX=0/0
+S2 t=11967 LOST Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=3 err=2/2/0/0
+T S2 t=12874 LOST h=0 E=7 SD=1 RX=0/0
+PONG us=1230
+T S2 t=13874 LOST h=0 E=7 SD=1 RX=0/0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=3/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=19/22 now=21 block=36 lost=0 ore=0
+T S2 t=14874 LOST h=0 E=7 SD=1 RX=0/0
+BUS RECOVER t=14966
+IMU err=0 t=14990
+BMP err=0 t=15003
+SENSOR err=0 t=15010
+T S2 t=15879 STOPPED h=0 E=7 SD=1 RX=0/0
+S2 t=15979 STOPPED Pa=101327 h=0 mm Z=1000 motion=0 pitch=3121 ref=3 err=0/0/0/0
+T S2 t=16879 STOPPED h=0 E=7 SD=1 RX=0/0
+KERNEL hz=1000 elapsed_us=16978387 switches=4525 tick_n=16978 tick_us=52/69/295
+TASK console p=2 cpu_us=462385 free_B=524
+TASK IDLE p=0 cpu_us=12034080 free_B=372
+TASK logbook p=1 cpu_us=256250 free_B=476
+TASK panel p=4 cpu_us=744133 free_B=356
+TASK sensors p=3 cpu_us=3482129 free_B=500
+DEFER ticks=447 masked=366 wraps=0
+TASKS END msp=512 heap=0
+T S2 t=17879 STOPPED h=0 E=7 SD=1 RX=0/0
+T S2 t=18879 STOPPED h=0 E=7 SD=1 RX=0/0
+T S2 t=19879 STOPPED h=0 E=7 SD=1 RX=0/0
+TOTAL S2 t=19978 busy_us=6081329 stack=536 heap=0 errors=7 writes=1 lost=0 ore=0 id=1
+INPUT n=1998 us=80/86/298
+JITTER n=1997 us=8/69/377
+MISS=0 bins=1914/83/0/0/0
+IMU n=999 us=92/3095/7887
+JITTER n=998 us=0/21/427
+MISS=0 bins=950/48/0/0/0
+AIR n=199 us=78/3605/12662
+JITTER n=199 us=0/268/7358
+MISS=0 bins=154/5/34/6/0
+FSM n=119 us=92/125/751
+JITTER n=118 us=0/68175/4009965
+MISS=0 bins=107/5/0/2/4
+SD n=1 us=410812/410812/410812
+RX n=15 us=276/2578/15330
+LED n=20 us=112/119/120
+JITTER n=19 us=0/3/33
+MISS=0 bins=19/0/0/0/0
+LOOP n=0 us=0/0/0
+REF n=1 us=23888/23888/23888
+CMD n=16 us=345/2057/7010
+KERNEL hz=1000 elapsed_us=20001995 switches=5346 tick_n=20002 tick_us=52/69/295
+TASK console p=2 cpu_us=596704 free_B=468
+TASK IDLE p=0 cpu_us=13897063 free_B=372
+TASK logbook p=1 cpu_us=256250 free_B=476
+TASK sensors p=3 cpu_us=4375989 free_B=500
+TASK panel p=4 cpu_us=876980 free_B=356
+DEFER ticks=521 masked=424 wraps=0
+TASKS END msp=536 heap=0
+QUEUE logbook max_used=2/8
+QUEUE console max_used=3/24
+QUEUE sensors max_used=3/10
+QUEUE panel max_used=2/6
+POOL min_free=19/22 now=21 block=36 lost=0 ore=0
+END ea6bcc0
+T S2 t=20879 STOPPED h=0 E=7 SD=1 RX=0/0
+T S2 t=21879 STOPPED h=0 E=7 SD=1 RX=0/0
+LOG id=1 ref=2 dh=5992 h=5992 ms=1400 crc=4170165687
+LOG END
+T S2 t=22879 STOPPED h=0 E=7 SD=1 RX=0/0
+T S2 t=23879 STOPPED h=0 E=7 SD=1 RX=0/0

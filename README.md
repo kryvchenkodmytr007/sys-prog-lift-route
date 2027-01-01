@@ -17,8 +17,8 @@ segment_id, delta_h_m, direction, duration_ms, reference_id
 ## Склад і межі поточного етапу
 
 - Основа репозиторію — чиста заготовка `SP-Boilerplate` для `Nucleo-C031C6` (`firmware/`, `diagram.json`, `wokwi.toml`, `Makefile`, `docker/Dockerfile`, `LICENSE`).
-- На етапі підготовки середовища прошивка, `firmware/firmware.ioc` і `diagram.json` залишені без змін, датчики ще не додавалися, збірки та симуляції не запускалися.
-- Вимоги, компоненти та план етапів ЛР1–ЛР5 винесено в [PRD.md](PRD.md).
+- ЛР1. Виконайте `make clean && make build` у корені. Відкрийте каталог у VS Code, F1 → Wokwi: Start Simulator. У терміналі видно BOOT, коди HAL і щосекундний tick. Stop зберігає lift.vcd. Для RFC2217 зарезервовано локальний порт 47220.
+- Вимоги, компоненти та план етапів ЛР1–ЛР5 винесено в [PRD.md](docs/PRD.md).
 - Ліцензії шаблону та бібліотек ST/CMSIS збережені у `LICENSE`, `firmware/Drivers/CMSIS/LICENSE.txt` та `firmware/Drivers/STM32C0xx_HAL_Driver/LICENSE.txt`.
 
 ## Основа проєкту

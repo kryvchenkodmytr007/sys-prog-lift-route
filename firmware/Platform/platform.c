@@ -54,7 +54,8 @@ static void cs(bool active)
 static uint8_t octet(uint8_t tx)
 {
     uint8_t rx=0xff;
-    if (HAL_SPI_TransmitReceive(&card_spi,&tx,&rx,1,3)!=HAL_OK) return 0xff;
+    // A single byte may be preempted by a complete 5 ms IMU poll.
+    if (HAL_SPI_TransmitReceive(&card_spi,&tx,&rx,1,30)!=HAL_OK) return 0xff;
     return rx;
 }
 

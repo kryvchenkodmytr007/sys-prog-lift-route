@@ -61,7 +61,8 @@
       "top": 289,
       "left": -195,
       "attrs": {
-        "channelNames": "STORE,REQUEST,ACCEPT,IMU,ADC,BEAT,REF,CS"
+        "channelNames": "STORE,REQUEST,ACCEPT,IMU,ADC,BEAT,REF,CS",
+        "bufferSize": "2000000"
       }
     }
   ],

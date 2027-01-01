@@ -66,6 +66,7 @@ PORT = $(RTOS)/portable/GCC/ARM_CM0
 C_SOURCES += $(addprefix $(RTOS)/,tasks.c queue.c list.c) $(PORT)/port.c $(PORT)/portasm.c
 HERTZ ?= 1000
 ifneq ($(DIAG),)
+EXPERIMENT += -DPROBE_$(DIAG)
 C_SOURCES += Diagnostics/$(DIAG).c
 C_SOURCES := $(filter-out Platform/bench.c,$(C_SOURCES))
 endif

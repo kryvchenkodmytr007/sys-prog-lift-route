@@ -47,7 +47,14 @@ void wake_console(void)
     vTaskNotifyGiveFromISR(terminal,&woken);
     portYIELD_FROM_ISR(woken);
 }
-void vApplicationTickHook(void) { hooks++; }
+void vApplicationTickHook(void)
+{
+    hooks++;
+#ifdef PROBE_bounds
+    extern void test_irq(void);
+    test_irq();
+#endif
+}
 void vPortSetupTimerInterrupt(void)
 {
     // Keep the original HAL 1 ms clock even for the divided 100 Hz diagnostic.

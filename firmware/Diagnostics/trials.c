@@ -5,7 +5,7 @@
 #include "semphr.h"
 #include "events.h"
 
-enum { START=Q_USER_SIG, WORK, ALERT, TIMEOUT_EVT, FINISH, REQ, ACK, MEDIUM, NEXT, LATE };
+enum { START=Q_USER_SIG, WORK, ALERT, TIMEOUT_EVT, FINISH, REQ, ACK, MEDIUM, NEXT, LATE, PERIOD };
 typedef struct { QActive super; QTimeEvt timer; } Actor;
 static Actor a[3];
 #define LOW (&a[0].super)
@@ -16,7 +16,10 @@ static StackType_t stacks[3][320];
 static QF_MPOOL_EL(Message) pool[1];
 static volatile unsigned ready,denied,empty,peak[3],alarm_at,expiry;
 static unsigned cycles,origin,replies;
-static Range wait;
+static Range wait,interval;
+static unsigned previous,missed;
+#define BUS_TEST (CASE==7 || CASE==9 || CASE==10)
+#define MUTEX_TEST ((CASE==7 && cycles<32) || CASE==9)
 static Medium card={.bus=&spi_port};
 static unsigned char block[512];
 static StaticSemaphore_t lock_mem;
@@ -53,7 +56,7 @@ void deliver_lines(BaseType_t *wake)
         if (m) { QACTIVE_POST_FROM_ISR(MID,&m->super,wake,NULL); }
         Q_NEW_X_FROM_ISR(m,Message,0,WORK);
         if (!m) empty++;
-    } else if (CASE==6) {
+    } else if (CASE==6 || CASE==11) {
         alarm_at=stamp();
         QACTIVE_POST_FROM_ISR(HIGH,&alarm,wake,NULL);
         expiry=stamp();
@@ -85,18 +88,36 @@ static unsigned alarm_delay[2],late;
 static void probe_bus(void)
 {
     GPIOA->BSRR=GPIO_PIN_9;
-    if (cycles<32) configASSERT(xSemaphoreTake(gate,200));
+    if (MUTEX_TEST) configASSERT(xSemaphoreTake(gate,200));
     POST(HIGH,REQ);
     POST(MID,MEDIUM);
     configASSERT(read_sector(&card,64,block)==0);
     GPIOA->BRR=GPIO_PIN_9;
-    if (cycles<32) xSemaphoreGive(gate);
+    if (MUTEX_TEST) xSemaphoreGive(gate);
     POST(LOW,NEXT);
 }
 static QState idle(Actor * const me,QEvt const * const e)
 {
     switch (e->sig) {
+    case PERIOD: {
+        unsigned now=stamp();
+        if (previous) {
+            unsigned dt=now-previous;
+            record(&interval,dt>20000?dt-20000:20000-dt);
+            if (dt>=40000) missed+=dt/20000-1;
+        }
+        previous=now;
+        break;
+    }
     case START:
+        if (CASE==8) {
+            if (cycles) record(&wait,stamp()-origin);
+            if (cycles++==32) {
+                say("DONE hz=%u MS1=%u n=%u us=%u/%u/%u",HERTZ,MS(1),wait.n,wait.lo,wait.sum/wait.n,wait.hi);
+            } else {
+                origin=stamp();QTimeEvt_rearm(&me->timer,MS(1));
+            }
+        }
         if (CASE==1 || CASE==4) ready=2;
         if (CASE==2) {
             Message *p=event(REQ);
@@ -113,13 +134,13 @@ static QState idle(Actor * const me,QEvt const * const e)
             POST(LOW,MEDIUM);
             POST(HIGH,WORK);
         }
-        if (CASE==6) {
+        if (CASE==6 || CASE==11) {
             ready=5;
             POST(LOW,WORK);
             POST(HIGH,WORK);
             return Q_TRAN(&capture);
         }
-        if (CASE==7) probe_bus();
+        if (BUS_TEST) probe_bus();
         break;
     case WORK:
         if (CASE==4 && me==a && ++cycles==7)
@@ -152,7 +173,7 @@ static QState idle(Actor * const me,QEvt const * const e)
         if (me==a+2) {
             origin=stamp();
             GPIOA->BSRR=GPIO_PIN_10;
-            if (cycles<32) {
+            if (MUTEX_TEST) {
                 configASSERT(xSemaphoreTake(gate,250));
                 depth_mark=block[0];
                 record(&wait,stamp()-origin);
@@ -169,6 +190,14 @@ static QState idle(Actor * const me,QEvt const * const e)
         GPIOA->BRR=GPIO_PIN_10;
         break;
     case NEXT:
+        if (CASE==9 || CASE==10) {
+            if (++cycles<32) QTimeEvt_rearm(&a[0].timer,3);
+            else {
+                say("SPI mutex=%u n=%u us=%u/%u/%u peak_high=%u",CASE==9,wait.n,wait.lo,wait.sum/wait.n,wait.hi,peak[2]);
+                say("DONE intervals=%u jitter_us=%u late_slots=%u",interval.n,interval.hi,missed);
+            }
+            break;
+        }
         if (!(++cycles%32)) {
             say("SPI mutex=%u n=%u us=%u/%u/%u peak_high=%u",cycles==32,wait.n,wait.lo,wait.sum/wait.n,wait.hi,peak[2]);
             wait=(Range){0};
@@ -184,12 +213,13 @@ static QState boot(Actor * const me,void const *p)
 {
     (void)p;
     if (me==a) QTimeEvt_armX(&me->timer,10,0);
+    if ((CASE==9 || CASE==10) && me==a+2) QTimeEvt_armX(&me->timer,2,20);
     return Q_TRAN(&idle);
 }
 void run_bench(void)
 {
     scope_init();
-    if (CASE==7) {
+    if (BUS_TEST) {
         configASSERT(!journal_port_init() && !mount_card(&card));
         gate=xSemaphoreCreateMutexStatic(&lock_mem);
     }
@@ -199,7 +229,7 @@ void run_bench(void)
     for (unsigned i=0;i<3;i++) {
         QActive *obj=&a[i].super;
         QActive_ctor(obj,Q_STATE_CAST(&boot));
-        QTimeEvt_ctorX(&a[i].timer,obj,START,0);
+        QTimeEvt_ctorX(&a[i].timer,obj,i==2?PERIOD:START,0);
         QActive_setAttr(obj,TASK_NAME_ATTR,(void *)names[i]);
         unsigned guard=CASE==3 && !i?224:0;
         QActive_start(obj,i==2?4:i+1,queue[i],8,stacks[i]+guard,4*(320-guard),NULL);

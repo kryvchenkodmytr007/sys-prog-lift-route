@@ -1,0 +1,2 @@
+BOOT heap=128 need_stack_bytes=1024
+FATAL HEAP at=0

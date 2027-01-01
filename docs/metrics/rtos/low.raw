@@ -1,0 +1,2 @@
+BOOT stack_B=256 check=2
+FATAL STACK at=-1

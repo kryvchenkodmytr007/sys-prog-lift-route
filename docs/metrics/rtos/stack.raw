@@ -1,0 +1,2 @@
+BOOT stack_B=1024 check=2
+RESUMED used_guard=0 remaining=612 last=63

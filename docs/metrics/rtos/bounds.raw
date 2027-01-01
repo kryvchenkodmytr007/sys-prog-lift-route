@@ -1,0 +1,15 @@
+BOOT RTOS bounds
+SWITCH n=32 us=100/100/101
+ISR n=32 us=125/126/127
+HOLDER priority=4
+MUTEX n=32 us=59178/59215/59238
+HOLDER priority=1
+BINARY n=32 us=73892/73906/74223
+QUEUE used=4 rejected=96 result=0 wait_us=5117
+KERNEL hz=1000 elapsed_us=254182 switches=2 tick_n=254 tick_us=23/28/29
+TASK low p=1 cpu_us=9016 free_B=628
+TASK IDLE p=0 cpu_us=0 free_B=376
+TASK medium p=2 cpu_us=0 free_B=928
+TASK urgent p=4 cpu_us=250010 free_B=904
+TASKS END msp=448 heap=0
+DONE wakes=129

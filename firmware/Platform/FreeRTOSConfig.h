@@ -58,5 +58,6 @@ extern volatile unsigned switches;
 void peak_queue(void const *,unsigned);
 #define traceQUEUE_RECEIVE(q) peak_queue(q,(q)->uxMessagesWaiting)
 #endif
-#define traceTASK_SWITCHED_IN() (++switches)
+extern volatile unsigned active_priority;
+#define traceTASK_SWITCHED_IN() do { ++switches;active_priority=pxCurrentTCB->uxPriority; } while(0)
 #endif

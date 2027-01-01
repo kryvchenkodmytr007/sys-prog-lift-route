@@ -15,8 +15,8 @@ static unsigned char peaks[4];
 static unsigned const lengths[]={8,24,10,6};
 static QF_MPOOL_EL(Message) pool[22];
 static QEvtPtr slots[48];
-static StackType_t arena[196+284+224+168];
-static unsigned const words[]={196,284,224,168};
+static StackType_t arena[184+264+224+156];
+static unsigned const words[]={184,264,224,156};
 unsigned clock_ms(void) { return HAL_GetTick(); }
 char const *source_id(void) { return SOURCE; }
 void led(void) { HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_5); }
@@ -71,9 +71,12 @@ bool transmit(char c)
     USART2->TDR=(unsigned char)c;
     return true;
 }
+// This handoff stays within the interrupt layer. Only the USART interrupt
+// produces lines and only the tick interrupt consumes them. No task reads it.
+typedef struct { unsigned at;char data[16]; } Rx;
+static struct { Rx line[8];volatile unsigned head,tail; } rx;
 void USART2_IRQHandler(void)
 {
-    static char data[16];
     static unsigned used;
     if (USART2->ISR & USART_ISR_ORE) {
         USART2->ICR=USART_ICR_ORECF;
@@ -81,24 +84,33 @@ void USART2_IRQHandler(void)
     }
     if (!(USART2->ISR & USART_ISR_RXNE_RXFNE)) return;
     unsigned c=USART2->RDR;
+    Rx *slot=rx.line+(rx.head&7);
     if (c!='\n' && c!='\r') {
-        if (used<15) data[used++]=c;
+        if (used<15) slot->data[used++]=c;
         else lost++;
-        return;
+    } else if (used) {
+        if (rx.head-rx.tail<7) {
+            slot->at=stamp();
+            slot->data[used]=0;
+            __DMB();rx.head++;
+        } else lost+=used+1;
+        used=0;
     }
-    if (!used) return;
-    unsigned start=stamp();
-    Message *p;
-    BaseType_t woken=pdFALSE;
-    Q_NEW_X_FROM_ISR(p,Message,5,LINE);
-    if (p) {
-        p->at=start;
-        data[used]=0;
-        memcpy(p->text,data,used+1);
-        if (!QACTIVE_POST_X_FROM_ISR(console,&p->super,4,&woken,NULL)) lost+=used+1;
-    } else lost+=used+1;
-    used=0;
-    portYIELD_FROM_ISR(woken);
+}
+void deliver_lines(BaseType_t *woken)
+{
+    for (unsigned n=0;n<4 && rx.tail!=rx.head;n++) {
+        Rx const *slot=rx.line+(rx.tail&7);
+        Message *p;
+        Q_NEW_X_FROM_ISR(p,Message,5,LINE);
+        if (p) {
+            p->at=slot->at;
+            memcpy(p->text,slot->data,sizeof slot->data);
+            if (!QACTIVE_POST_X_FROM_ISR(console,&p->super,4,woken,NULL))
+                lost+=strlen(slot->data)+1;
+        } else lost+=strlen(slot->data)+1;
+        __DMB();rx.tail++;
+    }
 }
 void peak_queue(void const *queue,unsigned n)
 {

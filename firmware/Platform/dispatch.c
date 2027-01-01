@@ -30,6 +30,10 @@ void vApplicationTickHook(void)
 {
     hooks++;
     BaseType_t woken=pdFALSE;
+#ifndef PROBE_names
+    extern void deliver_lines(BaseType_t *);
+    deliver_lines(&woken);
+#endif
     QTIMEEVT_TICK_FROM_ISR(0U,&woken,NULL);
     portYIELD_FROM_ISR(woken);
 }
@@ -38,14 +42,33 @@ void vPortSetupTimerInterrupt(void)
     // Keep the original HAL 1 ms clock even for the divided 100 Hz diagnostic.
     kernel_active=1;
 }
+// On the simulation target a SysTick can arrive inside a masked section.
+// Defer QP and scheduler access until the next open tick, retaining HAL time.
+volatile unsigned active_priority;
+static volatile unsigned char inside[configMAX_PRIORITIES];
+static volatile unsigned delayed,masked;
+void __real_vPortEnterCritical(void);
+void __real_vPortExitCritical(void);
+void __wrap_vPortEnterCritical(void)
+{
+    if (kernel_active) ++inside[active_priority];
+    __real_vPortEnterCritical();
+}
+void __wrap_vPortExitCritical(void)
+{
+    __real_vPortExitCritical();
+    if (kernel_active && inside[active_priority]) --inside[active_priority];
+}
 void board_tick(void)
 {
     static unsigned divider;
     extern void kernel_tick(void);
     probe_tick();
     if (!kernel_active) return;
-    if (++divider>=1000/HERTZ) {
-        divider=0;
+    divider++;
+    if (inside[active_priority]) { delayed++;if (__get_PRIMASK()) masked++;return; }
+    while (divider>=1000/HERTZ) {
+        divider-=1000/HERTZ;
         unsigned start=stamp();
         kernel_tick();
         record(&tick_time,stamp()-start);
@@ -85,5 +108,6 @@ void task_report(void)
         unsigned us=s->ulRunTimeCounter-(s->xTaskNumber<8?prior[s->xTaskNumber]:0);
         say("TASK %s p=%u cpu_us=%u free_B=%u",s->pcTaskName,s->uxCurrentPriority,us,s->usStackHighWaterMark*4u);
     }
+    say("DEFER ticks=%u masked=%u",delayed,masked);
     say("TASKS END msp=%u heap=0",depth());
 }

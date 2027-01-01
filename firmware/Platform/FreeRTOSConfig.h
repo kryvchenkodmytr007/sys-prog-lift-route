@@ -20,6 +20,7 @@
 #define configUSE_RECURSIVE_MUTEXES            0
 #define configUSE_COUNTING_SEMAPHORES          0
 #define configUSE_TIMERS                       0
+#define configTIMER_TASK_STACK_DEPTH           configMINIMAL_STACK_SIZE
 #define configSUPPORT_STATIC_ALLOCATION        1
 #define configKERNEL_PROVIDED_STATIC_MEMORY    1
 #ifdef HEAP_TEST

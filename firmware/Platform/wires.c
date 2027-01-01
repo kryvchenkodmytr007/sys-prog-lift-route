@@ -13,8 +13,8 @@ void route_bus_init(void)
 }
 static __attribute__((noinline)) void gap(void)
 {
-    // Fixed spacing of the software clock. No polling for a peripheral.
-    __asm volatile(".rept 236\n nop\n .endr" ::: "memory");
+    // Fixed spacing calibrated for the simulator instruction cost. No polling for a peripheral.
+    __asm volatile(".rept 22\n nop\n .endr" ::: "memory");
 }
 static void line(unsigned pin,bool high)
 {

@@ -3,15 +3,12 @@
 
 volatile unsigned switches,kernel_active;
 static unsigned began,prior_idle,prior_switches;
-static SemaphoreHandle_t output;
-static StaticSemaphore_t output_mem;
 static TaskStatus_t snapshot[8];
 static unsigned prior[8];
-TaskHandle_t terminal;
 static Range tick_time;
 static volatile unsigned hooks;
 
-static void halt(const char *reason,int line)
+static _Noreturn void halt(const char *reason,int line)
 {
     __disable_irq();
     kernel_active=0;
@@ -26,34 +23,15 @@ void vApplicationStackOverflowHook(TaskHandle_t task,char *name)
     halt(name,-1);
 }
 void vApplicationMallocFailedHook(void) { halt("HEAP",0); }
-void dispatch_init(void)
-{
-    output=xSemaphoreCreateMutexStatic(&output_mem);
-    configASSERT(output);
-}
-void lock_output(void)
-{
-    if (kernel_active)
-        configASSERT(xSemaphoreTake(output,pdMS_TO_TICKS(200))==pdTRUE);
-}
-void unlock_output(void)
-{
-    if (kernel_active) configASSERT(xSemaphoreGive(output));
-}
-void wake_console(void)
-{
-    if (!terminal || !kernel_active) return;
-    BaseType_t woken=pdFALSE;
-    vTaskNotifyGiveFromISR(terminal,&woken);
-    portYIELD_FROM_ISR(woken);
-}
+void Q_onError(const char *module,int id) { halt(module,id); }
+void QF_onStartup(void) {}
+void QF_onCleanup(void) {}
 void vApplicationTickHook(void)
 {
     hooks++;
-#ifdef PROBE_bounds
-    extern void test_irq(void);
-    test_irq();
-#endif
+    BaseType_t woken=pdFALSE;
+    QTIMEEVT_TICK_FROM_ISR(0U,&woken,NULL);
+    portYIELD_FROM_ISR(woken);
 }
 void vPortSetupTimerInterrupt(void)
 {
@@ -108,9 +86,4 @@ void task_report(void)
         say("TASK %s p=%u cpu_us=%u free_B=%u",s->pcTaskName,s->uxCurrentPriority,us,s->usStackHighWaterMark*4u);
     }
     say("TASKS END msp=%u heap=0",depth());
-}
-void run_dispatch(void)
-{
-    vTaskStartScheduler();
-    panic_at(__LINE__);
 }

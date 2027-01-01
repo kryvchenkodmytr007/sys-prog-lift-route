@@ -3,12 +3,6 @@
 #include <stdarg.h>
 Timing timing[NJOBS];
 volatile unsigned lost,ore;
-volatile bool request;
-volatile unsigned request_at;
-static volatile unsigned countdown;
-static volatile uint8_t head,tail;
-static uint8_t bytes[256];
-static unsigned arrival[256];
 extern uint32_t _estack;
 #define WATER 0x4eedc0deu
 unsigned stamp(void)
@@ -20,51 +14,7 @@ unsigned stamp(void)
     } while(ms!=HAL_GetTick());
     return ms*1000+(47999-v)/48;
 }
-void schedule_probe(unsigned delay) { countdown=delay; }
-void probe_tick(void)
-{
-    if (countdown && --countdown==0) {
-        GPIOA->BSRR=GPIO_PIN_10;
-        request_at=stamp();
-        request=true;
-    }
-}
-void USART2_IRQHandler(void)
-{
-    if (USART2->ISR & USART_ISR_ORE) {
-        USART2->ICR=USART_ICR_ORECF;
-        ore++;
-    }
-    if (USART2->ISR & USART_ISR_RXNE_RXFNE) {
-        uint8_t c=USART2->RDR;
-        uint8_t i=head;
-        if ((uint8_t)(i+1)==tail) { lost++;return; }
-        bytes[i]=c;
-        if (c=='\n'||c=='\r') arrival[i]=stamp();
-        __DMB();
-        head=i+1;
-        if (c==10 || c==13) wake_console();
-    }
-}
-int take(char *cmd,unsigned *received)
-{
-    static unsigned used;
-    while (head!=tail) {
-        uint8_t i=tail;
-        __DMB();
-        char c=bytes[i];
-        unsigned at=arrival[i];
-        tail=i+1;
-        if (c=='\n'||c=='\r') {
-            if (!used) continue;
-            cmd[used]=0;used=0;
-            *received=at;
-            return 1;
-        }
-        if (used<15) cmd[used++]=c;
-    }
-    return 0;
-}
+void probe_tick(void) {}
 void scope_init(void)
 {
     GPIO_InitTypeDef outputs={.Mode=GPIO_MODE_OUTPUT_PP,.Pin=GPIO_PIN_4|GPIO_PIN_9|GPIO_PIN_10};
@@ -73,7 +23,7 @@ void scope_init(void)
     HAL_GPIO_Init(GPIOB,&outputs);
     HAL_NVIC_SetPriority(USART2_IRQn,2,0);
     HAL_NVIC_EnableIRQ(USART2_IRQn);
-    __HAL_UART_ENABLE_IT(&huart2,UART_IT_RXNE);
+
     for (volatile uint32_t *p=(uint32_t *)((uintptr_t)&_estack-1536);(uintptr_t)p+100<__get_MSP();++p) *p=WATER;
 }
 unsigned depth(void)
@@ -127,9 +77,7 @@ void say(const char *fmt,...)
     }
     va_end(args);
     *p++='\r';*p++='\n';
-    lock_output();
     HAL_UART_Transmit(&huart2,(uint8_t *)buf,p-buf,50);
-    unlock_output();
 }
 static void show(const char *label,Range *r)
 {

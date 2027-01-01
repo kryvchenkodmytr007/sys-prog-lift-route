@@ -65,14 +65,13 @@ RTOS = Middlewares/FreeRTOS
 PORT = $(RTOS)/portable/GCC/ARM_CM0
 C_SOURCES += $(addprefix $(RTOS)/,tasks.c queue.c list.c) $(PORT)/port.c $(PORT)/portasm.c
 HERTZ ?= 1000
+QPC = Middlewares/qpc
+C_SOURCES += $(wildcard $(QPC)/src/qf/*.c) $(QPC)/ports/freertos/qf_port.c
+CFLAGS += -I$(QPC)/include -I$(QPC)/ports/freertos
 ifneq ($(DIAG),)
-EXPERIMENT += -DPROBE_$(DIAG)
 C_SOURCES += Diagnostics/$(DIAG).c
-C_SOURCES := $(filter-out Platform/bench.c,$(C_SOURCES))
-endif
-ifeq ($(DIAG),heap)
-C_SOURCES += $(RTOS)/portable/MemMang/heap_4.c
-EXPERIMENT += -DHEAP_TEST
+C_SOURCES := $(filter-out Platform/bench.c App/actors.c,$(C_SOURCES))
+CFLAGS += -DPROBE_$(DIAG)
 endif
 CFLAGS += -I$(RTOS)/include -I$(PORT) -DHERTZ=$(HERTZ) $(EXPERIMENT)
 $(BUILD_DIR)/port.o: CFLAGS += -DSysTick_Handler=kernel_tick

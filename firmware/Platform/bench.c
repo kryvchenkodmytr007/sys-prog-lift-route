@@ -14,7 +14,7 @@ static Motion axes;
 static Levels levels;
 static Route route;
 static int b,m,a,s,motion,height;
-static unsigned phase,ready,next[NJOBS],origin,scenario,work,errors,writes,seed;
+static unsigned air_time,phase,ready,next[NJOBS],origin,scenario,work,errors,writes,seed;
 static const char *const states[]={"REFERENCE","STOPPED","ASCEND","DESCEND","SETTLING","LOST"};
 static unsigned interval(void) { return scenario==2?30000:4300; }
 static unsigned elapsed(void) { return HAL_GetTick()-origin; }
@@ -26,7 +26,7 @@ static void begin(unsigned mode)
     errors=writes=work=lost=ore=0;
     memset(timing,0,sizeof timing);
     for (int j=0;j<NJOBS;++j) next[j]=origin+10;
-    phase=0;
+    phase=air_time=0;
     levels.zero=levels.pa=0;
     reference(&route);
     say("BEGIN S%u source=%s tick=%u",mode,SOURCE,origin);
@@ -134,14 +134,13 @@ static void measure_air(unsigned now)
         if (!b) b=bar_temperature(&bar);
     } else if (phase==1) b=bar_pressure(&bar);
     else b=bar_finish(&bar,&air);
-    static unsigned duration;
-    duration+=stamp()-start;
+    air_time+=stamp()-start;
     ready=HAL_GetTick()+8;
     if (b!=old) say("BMP err=%d t=%u",b,elapsed());
     if (b || ++phase==3) {
         phase=0;
-        record(&timing[AMBIENT].runtime,duration);
-        duration=0;
+        record(&timing[AMBIENT].runtime,air_time);
+        air_time=0;
         if (b) { unavailable(&route);errors++; }
         else process();
     }

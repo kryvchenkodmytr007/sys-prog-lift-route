@@ -59,6 +59,8 @@ Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.c \
 Core/Src/system_stm32c0xx.c  
 
+C_SOURCES += Core/Src/platform.c $(addprefix Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_,adc.c adc_ex.c spi.c spi_ex.c)
+
 # ASM sources
 ASM_SOURCES =  \
 startup_stm32c031xx.s

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "author": "template",
+  "author": "LiftRoute",
   "editor": "wokwi",
   "parts": [
     {
@@ -9,11 +9,243 @@
       "top": 0,
       "left": 0,
       "attrs": {}
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bar",
+      "top": -5,
+      "left": -172,
+      "attrs": {
+        "pressure": "101325",
+        "temperature": "24"
+      }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": 124,
+      "left": -200,
+      "attrs": {
+        "accelZ": "1"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pitch",
+      "top": 2,
+      "left": 292,
+      "attrs": {
+        "value": "410"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "ref",
+      "top": 132,
+      "left": 305,
+      "attrs": {
+        "color": "blue",
+        "label": "REF"
+      }
+    },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "journal",
+      "top": 246,
+      "left": 282,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "trace",
+      "top": 289,
+      "left": -195,
+      "attrs": {
+        "channelNames": "SCL,SDA,LD4,TX,REF,SCK,CS,RX"
+      }
     }
   ],
   "connections": [
-    ["$serialMonitor:TX", "nucleo:PA3", "", []],
-    ["$serialMonitor:RX", "nucleo:PA2", "", []]
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "bar:VCC",
+      "nucleo:3V3",
+      "red",
+      []
+    ],
+    [
+      "bar:GND",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bar:SCL",
+      "nucleo:PB8",
+      "orange",
+      []
+    ],
+    [
+      "bar:SDA",
+      "nucleo:PB9",
+      "green",
+      []
+    ],
+    [
+      "imu:VCC",
+      "nucleo:3V3",
+      "red",
+      []
+    ],
+    [
+      "imu:GND",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "imu:AD0",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "imu:SCL",
+      "nucleo:PB8",
+      "orange",
+      []
+    ],
+    [
+      "imu:SDA",
+      "nucleo:PB9",
+      "green",
+      []
+    ],
+    [
+      "pitch:VCC",
+      "nucleo:3V3",
+      "red",
+      []
+    ],
+    [
+      "pitch:GND",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pitch:SIG",
+      "nucleo:PA0",
+      "blue",
+      []
+    ],
+    [
+      "ref:1.l",
+      "nucleo:PA1",
+      "purple",
+      []
+    ],
+    [
+      "ref:2.l",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "journal:VCC",
+      "nucleo:3V3",
+      "red",
+      []
+    ],
+    [
+      "journal:GND",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "journal:SCK",
+      "nucleo:PB3",
+      "gold",
+      []
+    ],
+    [
+      "journal:DO",
+      "nucleo:PB4",
+      "cyan",
+      []
+    ],
+    [
+      "journal:DI",
+      "nucleo:PB5",
+      "magenta",
+      []
+    ],
+    [
+      "journal:CS",
+      "nucleo:PB6",
+      "gray",
+      []
+    ],
+    [
+      "trace:D0",
+      "nucleo:PB8",
+      "",
+      []
+    ],
+    [
+      "trace:D1",
+      "nucleo:PB9",
+      "",
+      []
+    ],
+    [
+      "trace:D2",
+      "nucleo:PA5",
+      "",
+      []
+    ],
+    [
+      "trace:D3",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "trace:D4",
+      "nucleo:PA1",
+      "",
+      []
+    ],
+    [
+      "trace:D5",
+      "nucleo:PB3",
+      "",
+      []
+    ],
+    [
+      "trace:D6",
+      "nucleo:PB6",
+      "",
+      []
+    ],
+    [
+      "trace:D7",
+      "nucleo:PA3",
+      "",
+      []
+    ]
   ],
   "dependencies": {}
 }

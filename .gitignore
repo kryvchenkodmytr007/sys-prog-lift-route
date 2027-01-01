@@ -2,3 +2,7 @@
 firmware/build/
 wokwi.vcd
 *.swp
+*.img
+*.img.tmp
+*.vcd
+__pycache__/

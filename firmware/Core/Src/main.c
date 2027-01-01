@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 
 #include <stdio.h>
+#include "platform.h"
 
 /* USER CODE END Includes */
 
@@ -88,7 +89,7 @@ int main(void)
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
+  if (HAL_Init() != HAL_OK) Error_Handler();
 
   /* USER CODE BEGIN Init */
 
@@ -107,7 +108,12 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  printf("STM32C031C6 ready\r\n");
+  printf("BOOT LiftRoute L1 | SYS=%lu Hz | UART2 115200 8N1 OK | I2C1 OK\r\n",
+         HAL_RCC_GetSysClockFreq());
+  HAL_StatusTypeDef adc = floor_input_init();
+  HAL_StatusTypeDef spi = journal_port_init();
+  printf("ADC1=%u SPI1=%u (HAL_OK=0) | LD4 PA5\r\n", adc, spi);
+  uint32_t next = HAL_GetTick() + 1000, seq = 0;
 
   /* USER CODE END 2 */
 
@@ -118,9 +124,14 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    if ((int32_t)(HAL_GetTick() - next) < 0) continue;
+    next += 1000;
     HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
-    printf("tick %lu\r\n", (unsigned long)(HAL_GetTick() / 1000U));
-    HAL_Delay(1000);
+    uint32_t now = HAL_GetTick();
+    unsigned bar = HAL_I2C_IsDeviceReady(&hi2c1, 0x77U << 1, 1, 10);
+    unsigned imu = HAL_I2C_IsDeviceReady(&hi2c1, 0x68U << 1, 1, 10);
+    printf("tick %lu | %lu ms LD4=%u | 77:%u 68:%u\r\n",
+           ++seq, now, HAL_GPIO_ReadPin(Led_GPIO_Port, Led_Pin), bar, imu);
   }
   /* USER CODE END 3 */
 }

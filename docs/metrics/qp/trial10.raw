@@ -1,0 +1,3 @@
+BOOT QP fault 10
+SPI mutex=0 n=32 us=76863/77222/77767 peak_high=1
+DONE intervals=129 jitter_us=71 late_slots=0

@@ -1,0 +1,4 @@
+BOOT QP fault 11
+RTC split=1 alert_us=292 abort_us=771 ignored=1
+RTC split=0 alert_us=292 abort_us=26170 ignored=2
+DONE accepted=0

@@ -35,3 +35,7 @@ segment_id, delta_h_m, direction, duration_ms, reference_id
 - S1, S2, S3 запускають профілі навантаження. Результати синтетичних стимулів не слід трактувати як фактичний рух кабіни.
 
 [Розклад і журнал](docs/tasks.md) · [Підключення](docs/pinout.md) · [Контрольні траси драйверів](docs/captures/analysis.md)
+
+## Диспетчери та ліцензії
+
+У lab4 додано [FreeRTOS V11.1.0](https://github.com/FreeRTOS/FreeRTOS-Kernel/tree/V11.1.0) (MIT), команду TASKS та [діагностику](docs/rtos-design.md). У lab5 додано підмножину [QP/C v8.1.6](https://github.com/QuantumLeaps/qpc/tree/v8.1.6), файли QEP і QF та порт до цього ж ядра. Початковий архів тега з codeload.github.com має SHA-256 e7ef65528c1f4882afc300d79d779ceb9ebf58daf3782d72033e5d19235d4747. Копія шаблону qp_config.h налаштована для цього стенда. Вбудовані ядра QP не підключено. Для відкритої інтегрованої навчальної прошивки lab5 обрано [GPL-3.0-or-later](firmware/Middlewares/qpc/LICENSES/GPL-3.0-or-later.txt) за [умовами Quantum Leaps](firmware/Middlewares/qpc/LICENSE.txt). Збережено окремі застереження та ліцензії компонентів.

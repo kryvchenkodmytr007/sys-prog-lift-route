@@ -1,3 +1,4 @@
+#include "route.c"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
@@ -131,6 +132,7 @@ static void card(void)
 }
 int main(void)
 {
+    route_checks();
     meters();
     controls_test();
     card();
